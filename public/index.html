@@ -3668,6 +3668,9 @@ async function openFromFragment() {
   try {
     const hq = new URLSearchParams(location.hash.slice(1));
     hasHandoff = ['t', 'p', 'u', 'd', 'post'].some(k => hq.get(k) !== null);
+    // A #connect= link signs in someone who already uses Focal elsewhere:
+    // no wizard on this device, now or on its next visit.
+    if (hq.get('connect') || hq.get('sync')) { hasHandoff = true; S.onboarded = true; saveSettings(); }
   } catch {}
 
   if (!S.onboarded && !hasHandoff) {
